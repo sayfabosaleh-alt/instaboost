@@ -64,6 +64,12 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+import {
  getAuth, GoogleAuthProvider,
  signInWithPopup,
  onAuthStateChanged, signOut
@@ -83,6 +89,7 @@ const firebaseConfig = {
 const ADMIN_EMAIL = "sayfaddin2002@gmail.com";
 
 const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
@@ -122,11 +129,37 @@ console.log("Admin UID:", user.uid);
  loginBtn.classList.add("hidden");
  logoutBtn.classList.remove("hidden");
  message.textContent = "تم تسجيل الدخول بنجاح: " + user.email;
-message.textContent += "\nUID: " + user.uid;
+const ordersSection = document.getElementById("ordersSection");
+const ordersList = document.getElementById("ordersList");
+
+ordersSection.classList.remove("hidden");
+ordersList.textContent = "جاري تحميل الطلبات...";
+
+try {
+  const snapshot = await getDocs(collection(db, "orders"));
+
+  ordersList.innerHTML = "";
+
+  if (snapshot.empty) {
+    ordersList.textContent = "لا توجد طلبات حالياً.";
+  } else {
+    snapshot.forEach(doc => {
+      const order = doc.data();
+      const item = document.createElement("p");
+      item.textContent = "حالة الطلب: " + (order.status || "غير محدد");
+      ordersList.appendChild(item);
+    });
+  }
+} catch (error) {
+  ordersList.textContent = "تعذر تحميل الطلبات: " + error.message;
+}
 });
 </script>
 
-</body>
-</html>
+<div id="ordersSection" class="hidden">
+  <h2>طلبات Insta Boost</h2>
+  <div id="ordersList">جاري تحميل الطلبات...</div>
+</div>
+
 </body>
 </html>
