@@ -112,7 +112,7 @@ onAuthStateChanged(auth, async user => {
   message.textContent = "يرجى تسجيل الدخول للمتابعة.";
   return;
  }
-
+console.log("Admin UID:", user.uid);
  if (user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
   message.textContent = "هذا الحساب غير مخوّل بدخول لوحة الإدارة.";
   await signOut(auth);
