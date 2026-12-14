@@ -32,6 +32,35 @@ button{
 #message{text-align:center;color:#d6ad55;line-height:1.8}
 footer{text-align:center;color:#777;padding:30px}
 .hidden{display:none}
+.hidden{display:none}
+
+.order-card{
+ background:#1d1b17;
+ border:1px solid #d6ad55;
+ border-radius:12px;
+ padding:18px;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+.order-card h3{
+ color:#d6ad55;
+ font-size:14px;
+}
+.order-card p{
+ color:#fff;
+}
+.order-card select{
+ width:100%;
+ padding:12px;
+ margin-top:10px;
+ background:#090909;
+ color:#d6ad55;
+ border:1px solid #d6ad55;
+ border-radius:8px;
+}
+.order-card button{
+ margin-top:12px;
+}
 </style>
 </head>
 <body>
@@ -198,7 +227,7 @@ try {
 });
 </script>
 
-<div id="ordersSection">
+<div id="ordersSection" class="hidden">
   <h2>طلبات Insta Boost</h2>
   <div id="ordersList">جاري تحميل الطلبات...</div>
 </div>
