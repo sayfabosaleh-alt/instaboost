@@ -70,10 +70,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 import {
- getAuth, GoogleAuthProvider,
- signInWithPopup,
- onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyA4o3hJdeeAXFIgSCJBlBMJDA1WQXavgnk",
