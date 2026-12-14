@@ -92,6 +92,13 @@ footer{text-align:center;color:#777;padding:30px}
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 import {
   getAuth,
