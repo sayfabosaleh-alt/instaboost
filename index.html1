@@ -1,1 +1,722 @@
-.
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insta Boost</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10172b,#242044,#17152d);
+ color:white;
+ min-height:100vh;
+}
+
+header{
+ padding:24px;
+ text-align:center;
+ background:#10172b;
+ border-bottom:2px solid #d6ad55;
+}
+
+.logo{
+ color:#e5c477;
+ font-size:30px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+main{
+ max-width:500px;
+ margin:35px auto;
+ padding:20px;
+}
+
+h1,h2{text-align:center}
+h1{font-size:27px}
+.gold{color:#e5c477}
+
+.subtitle{
+ text-align:center;
+ color:#c0c8d9;
+ line-height:1.8;
+}
+
+.panel{
+ background:#202b45;
+ border:1px solid #45516e;
+ border-radius:18px;
+ padding:23px;
+ margin-top:22px;
+ box-shadow:0 12px 35px #0005;
+}
+
+input,select{
+ width:100%;
+ padding:14px;
+ margin-top:8px;
+ margin-bottom:14px;
+ border:1px solid #596783;
+ border-radius:9px;
+ background:#111a30;
+ color:white;
+ font-size:15px;
+}
+
+label{
+ color:#e5c477;
+ font-size:14px;
+ font-weight:bold;
+}
+
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ background:linear-gradient(90deg,#d6ad55,#f0d58d);
+ color:#171717;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:disabled{opacity:.6}
+
+.google{
+ background:white;
+ color:#222;
+}
+
+.secondary{
+ background:#364361;
+ color:white;
+}
+
+.hidden{display:none!important}
+
+#message{
+ text-align:center;
+ color:#e5c477;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.info{
+ background:#111a30;
+ padding:14px;
+ border-radius:10px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+
+.order-card{
+ background:#111a30;
+ border:1px solid #d6ad55;
+ border-radius:12px;
+ padding:16px;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+
+.order-card h3{color:#e5c477}
+
+.order-card select{
+ margin-bottom:5px;
+}
+
+footer{
+ text-align:center;
+ color:#9ca8bf;
+ padding:25px;
+}
+
+hr{
+ border:0;
+ border-top:1px solid #596783;
+ margin:20px 0;
+}
+
+.small{
+ color:#b9c3d9;
+ font-size:13px;
+ line-height:1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">INSTA BOOST</div>
+</header>
+
+<main>
+
+<h1>مرحباً بك في <span class="gold">Insta Boost</span></h1>
+
+<p class="subtitle">
+منصتك لإدارة الخدمات والطلبات بطريقة سهلة واحترافية.
+</p>
+
+<!-- تسجيل الدخول -->
+
+<section class="panel" id="authSection">
+
+<h2 class="gold">تسجيل الدخول</h2>
+
+<label>البريد الإلكتروني</label>
+<input id="email" type="email"
+placeholder="أدخل بريدك الإلكتروني">
+
+<label>كلمة المرور</label>
+<input id="password" type="password"
+placeholder="أدخل كلمة المرور">
+
+<button id="loginBtn">تسجيل الدخول</button>
+
+<button id="googleBtn" class="google">
+المتابعة باستخدام Google
+</button>
+
+<hr>
+
+<h2 class="gold">إنشاء حساب جديد</h2>
+
+<p class="small">
+أدخل بياناتك لإنشاء حسابك الشخصي.
+</p>
+
+<form id="registerForm">
+
+<label>الاسم الكامل</label>
+<input id="fullName" type="text"
+placeholder="الاسم الكامل" required>
+
+<label>العمر</label>
+<input id="age" type="number"
+min="1" max="120" placeholder="العمر" required>
+
+<label>تاريخ الميلاد</label>
+<input id="birthDate" type="date" required>
+
+<label>رقم الهاتف</label>
+<input id="phone" type="tel"
+placeholder="رقم الهاتف" required>
+
+<label>الدولة</label>
+<input id="country" type="text"
+placeholder="الدولة" required>
+
+<label>اسم أو معرف Telegram</label>
+<input id="telegram" type="text"
+placeholder="@username أو معرف Telegram" required>
+
+<label>البريد الإلكتروني</label>
+<input id="registerEmail" type="email"
+placeholder="البريد الإلكتروني" required>
+
+<label>كلمة المرور</label>
+<input id="registerPassword" type="password"
+minlength="6" placeholder="6 أحرف على الأقل" required>
+
+<button type="submit" id="registerBtn">
+إنشاء الحساب
+</button>
+
+</form>
+
+<p id="message">
+يرجى تسجيل الدخول أو إنشاء حساب جديد.
+</p>
+
+</section>
+
+<!-- الملف الشخصي -->
+
+<section class="panel hidden" id="profileSection">
+
+<h2 class="gold">ملفي الشخصي</h2>
+
+<div id="profileData"></div>
+
+<button class="secondary" id="logoutBtn">
+تسجيل الخروج
+</button>
+
+</section>
+
+<!-- استكمال بيانات مستخدم Google -->
+
+<section class="panel hidden" id="googleProfileSection">
+
+<h2 class="gold">استكمال بيانات حسابك</h2>
+
+<p class="small">
+يرجى إدخال بياناتك لإكمال إنشاء حسابك.
+</p>
+
+<form id="googleProfileForm">
+
+<label>الاسم الكامل</label>
+<input id="googleName" required>
+
+<label>العمر</label>
+<input id="googleAge" type="number"
+min="1" max="120" required>
+
+<label>تاريخ الميلاد</label>
+<input id="googleBirthDate" type="date" required>
+
+<label>رقم الهاتف</label>
+<input id="googlePhone" type="tel" required>
+
+<label>الدولة</label>
+<input id="googleCountry" required>
+
+<label>معرف Telegram</label>
+<input id="googleTelegram" required>
+
+<button type="submit">حفظ البيانات</button>
+
+</form>
+
+</section>
+
+<!-- لوحة الإدارة -->
+
+<section class="panel hidden" id="adminSection">
+
+<h2 class="gold">لوحة الإدارة</h2>
+
+<p id="adminMessage" class="small"></p>
+
+<hr>
+
+<h3 class="gold">المستخدمون المسجلون</h3>
+<div id="usersList">جاري تحميل المستخدمين...</div>
+
+<hr>
+
+<h3 class="gold">طلبات Insta Boost</h3>
+<div id="ordersList">جاري تحميل الطلبات...</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 Insta Boost - جميع الحقوق محفوظة
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ doc,
+ getDoc,
+ setDoc,
+ updateDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithPopup,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyA4o3hJdeeAXFIgSCJBlBMJDA1WQXavgnk",
+ authDomain: "insta-boost-2d027.firebaseapp.com",
+ projectId: "insta-boost-2d027",
+ storageBucket: "insta-boost-2d027.firebasestorage.app",
+ messagingSenderId: "777767440548",
+ appId: "1:777767440548:web:1843382adb50ba9d95d631",
+ measurementId: "G-LZMTSZ6T44"
+};
+
+// ضع بريد المدير الحقيقي هنا
+const ADMIN_EMAIL = "sayfaddin2002@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const $ = id => document.getElementById(id);
+
+const message = $("message");
+
+let currentUser = null;
+
+function showMessage(text){
+ message.textContent = text;
+}
+
+function validateAge(age){
+ const number = Number(age);
+ return Number.isInteger(number) && number >= 1 && number <= 120;
+}
+
+function validBirthDate(date){
+ return /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+ new Date(date + "T00:00:00") <= new Date();
+}
+
+async function saveProfile(user, data){
+ await setDoc(doc(db,"users",user.uid),{
+  uid:user.uid,
+  email:user.email || "",
+  fullName:data.fullName.trim(),
+  age:Number(data.age),
+  birthDate:data.birthDate,
+  phone:data.phone.trim(),
+  country:data.country.trim(),
+  telegram:data.telegram.trim(),
+  updatedAt:serverTimestamp()
+ });
+}
+
+function getFormData(prefix=""){
+ return {
+  fullName:$(prefix+"Name").value,
+  age:$(prefix+"Age").value,
+  birthDate:$(prefix+"BirthDate").value,
+  phone:$(prefix+"Phone").value,
+  country:$(prefix+"Country").value,
+  telegram:$(prefix+"Telegram").value
+ };
+}
+
+function validateProfile(data){
+ if(!data.fullName.trim() ||
+ !data.phone.trim() ||
+ !data.country.trim() ||
+ !data.telegram.trim()){
+  throw new Error("يرجى إكمال جميع البيانات.");
+ }
+
+ if(!validateAge(data.age)){
+  throw new Error("يرجى إدخال عمر صحيح.");
+ }
+
+ if(!validBirthDate(data.birthDate)){
+  throw new Error("يرجى إدخال تاريخ ميلاد صحيح.");
+ }
+}
+
+// إنشاء حساب بالبريد وكلمة المرور
+
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  const data=getFormData();
+  validateProfile(data);
+
+  const email=$("registerEmail").value.trim();
+  const password=$("registerPassword").value;
+
+  if(password.length<6){
+   throw new Error("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+  }
+
+  $("registerBtn").disabled=true;
+  showMessage("جارٍ إنشاء الحساب...");
+
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await saveProfile(result.user,data);
+
+  showMessage("تم إنشاء حسابك وحفظ بياناتك بنجاح.");
+
+ }catch(error){
+  showMessage("تعذر إنشاء الحساب: "+error.message);
+ }finally{
+  $("registerBtn").disabled=false;
+ }
+});
+
+// تسجيل الدخول بالبريد وكلمة المرور
+
+$("loginBtn").addEventListener("click",async()=>{
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email || !password){
+   throw new Error("أدخل البريد الإلكتروني وكلمة المرور.");
+  }
+
+  showMessage("جارٍ تسجيل الدخول...");
+
+  await signInWithEmailAndPassword(auth,email,password);
+
+ }catch(error){
+  showMessage("تعذر تسجيل الدخول: "+error.message);
+ }
+});
+
+// تسجيل الدخول باستخدام Google
+
+$("googleBtn").addEventListener("click",async()=>{
+ try{
+  showMessage("جارٍ الاتصال بحساب Google...");
+
+  await signInWithPopup(auth,provider);
+
+ }catch(error){
+  showMessage("تعذر تسجيل الدخول: "+error.message);
+ }
+});
+
+// تسجيل الخروج
+
+$("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+});
+
+// عرض بيانات المستخدم
+
+async function showProfile(user){
+
+ const profileRef=doc(db,"users",user.uid);
+ const profileSnap=await getDoc(profileRef);
+
+ $("authSection").classList.add("hidden");
+ $("profileSection").classList.add("hidden");
+ $("googleProfileSection").classList.add("hidden");
+ $("adminSection").classList.add("hidden");
+
+ if(!profileSnap.exists()){
+
+  $("googleProfileSection").classList.remove("hidden");
+
+  if(user.displayName){
+   $("googleName").value=user.displayName;
+  }
+
+  showMessage("يرجى إكمال بيانات حسابك.");
+
+  return;
+ }
+
+ const data=profileSnap.data();
+
+ const fields=[
+  ["الاسم الكامل",data.fullName],
+  ["العمر",data.age],
+  ["تاريخ الميلاد",data.birthDate],
+  ["رقم الهاتف",data.phone],
+  ["الدولة",data.country],
+  ["معرف Telegram",data.telegram],
+  ["البريد الإلكتروني",user.email]
+ ];
+
+ $("profileData").innerHTML="";
+
+ fields.forEach(([label,value])=>{
+  const item=document.createElement("div");
+  item.className="info";
+  item.textContent=label+": "+(value ?? "");
+  $("profileData").appendChild(item);
+ });
+
+ $("profileSection").classList.remove("hidden");
+
+ showMessage("تم تسجيل الدخول بنجاح.");
+
+ if(user.email &&
+ user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+
+  $("adminSection").classList.remove("hidden");
+  $("adminMessage").textContent="تم دخول المدير: "+user.email;
+
+  await loadUsers();
+  await loadOrders();
+ }
+}
+
+// حفظ بيانات مستخدم Google
+
+$("googleProfileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  if(!currentUser) throw new Error("يرجى تسجيل الدخول أولاً.");
+
+  const data=getFormData("google");
+  validateProfile(data);
+
+  await saveProfile(currentUser,data);
+
+  await showProfile(currentUser);
+
+  showMessage("تم حفظ بياناتك بنجاح.");
+
+ }catch(error){
+  showMessage("تعذر حفظ البيانات: "+error.message);
+ }
+});
+
+// عرض المستخدمين للمدير
+
+async function loadUsers(){
+
+ const list=$("usersList");
+ list.textContent="جاري تحميل المستخدمين...";
+
+ try{
+  const snapshot=await getDocs(collection(db,"users"));
+
+  list.innerHTML="";
+
+  if(snapshot.empty){
+   list.textContent="لا يوجد مستخدمون حالياً.";
+   return;
+  }
+
+  snapshot.forEach(userDoc=>{
+   const data=userDoc.data();
+
+   const card=document.createElement("div");
+   card.className="order-card";
+
+   const title=document.createElement("h3");
+   title.textContent=data.fullName || "مستخدم";
+
+   const details=document.createElement("p");
+   details.textContent=
+    "البريد: "+(data.email || "")+
+    " | الهاتف: "+(data.phone || "")+
+    " | الدولة: "+(data.country || "");
+
+   card.append(title,details);
+   list.appendChild(card);
+  });
+
+ }catch(error){
+  list.textContent="تعذر تحميل المستخدمين: "+error.message;
+ }
+}
+
+// عرض الطلبات وتحديث حالتها
+
+async function loadOrders(){
+
+ const list=$("ordersList");
+ list.textContent="جاري تحميل الطلبات...";
+
+ try{
+  const snapshot=await getDocs(collection(db,"orders"));
+
+  list.innerHTML="";
+
+  if(snapshot.empty){
+   list.textContent="لا توجد طلبات حالياً.";
+   return;
+  }
+
+  snapshot.forEach(orderDoc=>{
+
+   const order=orderDoc.data();
+
+   const card=document.createElement("div");
+   card.className="order-card";
+
+   const title=document.createElement("h3");
+   title.textContent="رقم الطلب: "+orderDoc.id;
+
+   const status=document.createElement("p");
+   status.textContent="الحالة: "+(order.status || "جديد");
+
+   const select=document.createElement("select");
+
+   [
+    ["new","جديد"],
+    ["in_progress","قيد التنفيذ"],
+    ["completed","مكتمل"]
+   ].forEach(([value,label])=>{
+    const option=document.createElement("option");
+    option.value=value;
+    option.textContent=label;
+    option.selected=(order.status || "new")===value;
+    select.appendChild(option);
+   });
+
+   const save=document.createElement("button");
+   save.textContent="حفظ الحالة";
+
+   save.addEventListener("click",async()=>{
+    try{
+     await updateDoc(doc(db,"orders",orderDoc.id),{
+      status:select.value
+     });
+
+     status.textContent="الحالة: "+
+      select.options[select.selectedIndex].text;
+
+     $("adminMessage").textContent="تم تحديث حالة الطلب.";
+
+    }catch(error){
+     $("adminMessage").textContent=
+      "تعذر تحديث الطلب: "+error.message;
+    }
+   });
+
+   card.append(title,status,select,save);
+   list.appendChild(card);
+  });
+
+ }catch(error){
+  list.textContent="تعذر تحميل الطلبات: "+error.message;
+ }
+}
+
+// مراقبة حالة تسجيل الدخول
+
+onAuthStateChanged(auth,async user=>{
+
+ currentUser=user;
+
+ if(!user){
+  $("authSection").classList.remove("hidden");
+  $("profileSection").classList.add("hidden");
+  $("googleProfileSection").classList.add("hidden");
+  $("adminSection").classList.add("hidden");
+
+  showMessage("يرجى تسجيل الدخول أو إنشاء حساب جديد.");
+  return;
+ }
+
+ try{
+  await showProfile(user);
+ }catch(error){
+  showMessage("حدث خطأ: "+error.message);
+ }
+
+});
+
+</script>
+
+</body>
+</html>
